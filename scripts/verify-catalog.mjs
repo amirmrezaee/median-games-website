@@ -9,7 +9,13 @@ assert.equal(JSON.stringify(context.window.MEDIAN_STUDIO), JSON.stringify(catalo
 assert.deepEqual(selectGames(catalog,'apps','com.mediangames.fenjoon').map(g=>g.id),['free-kick-king','looti-war']);
 assert.deepEqual(selectGames(catalog,'apps','com.MedianGames.LootiWar').map(g=>g.id),['fenjoon','free-kick-king']);
 assert.deepEqual(selectGames(catalog,'apps','unknown').map(g=>g.id),['fenjoon','free-kick-king','looti-war']);
-assert.equal(selectGames(catalog,'website').length,3);
+assert.equal(selectGames(catalog,'website').length,4);
+const fiveStones = selectGames(catalog,'website').find(g => g.id === 'ye-ghol-do-ghol');
+assert.equal(fiveStones.releaseStatus, 'coming-soon');
+assert.deepEqual(fiveStones.bundleIds, ['com.mediangames.yegoldogol']);
+assert.deepEqual(fiveStones.links, []);
+assert.equal(fiveStones.showInApps, false);
+assert.equal(fiveStones.showOnLinks, false);
 assert.equal(catalog.games.filter(g=>g.enabled&&g.releaseStatus==='released').length,3);
 assert.deepEqual(selectGames(catalog,'apps','com.Mediangames.king').map(g=>g.id),['fenjoon','looti-war']);
 assert.equal(catalog.company.socialLinks.find(l=>l.id==='instagram').url,'https://www.instagram.com/mediangame/');

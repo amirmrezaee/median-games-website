@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-10-23T05:11:46Z",
+  "updatedAt": "2026-12-04T18:18:00Z",
   "company": {
     "id": "median-games",
     "name": {
@@ -262,6 +262,65 @@
           "url": "https://cafebazaar.ir/app/com.Mediangames.king"
         }
       ]
+    },
+    {
+      "id": "ye-ghol-do-ghol",
+      "image": "https://amirmrezaee.github.io/median-games-website/assets/ye-ghol-do-ghol/icon.webp",
+      "imageFit": "contain",
+      "title": {
+        "fa": "یه‌قل‌دوقل",
+        "en": "Ye Ghol Do Ghol"
+      },
+      "summary": {
+        "fa": "پنج سنگ، یک پرتاب و یک فرصت برای رکورد تازه.",
+        "en": "Five pebbles, one toss, one more chance at a new best."
+      },
+      "description": {
+        "fa": "یه‌قل‌دوقل، بازی آشنای پنج‌سنگه، این بار روی گوشی. سنگ‌ها را به هوا پرتاب کن و پیش از افتادن بگیر. با تمرین‌های کوتاه شروع کن، در حالت کلاسیک رکوردت را بهتر کن و در چالش روزانه ببین در یک دقیقه چند امتیاز می‌گیری.",
+        "en": "A Persian five-stones game, reimagined for phones. Toss the pebbles and catch them before they fall. Start with short practice rounds, beat your personal best in Classic, or see how much you can score in the one-minute Daily Challenge."
+      },
+      "status": {
+        "fa": "به‌زودی · اندروید",
+        "en": "Coming soon · Android"
+      },
+      "features": {
+        "fa": [
+          "تمرین کوتاه برای یادگیری پرتاب و گرفتن",
+          "بازی کلاسیک با رکورد شخصی",
+          "چالش روزانهٔ یک‌دقیقه‌ای"
+        ],
+        "en": [
+          "Short practice rounds for tossing and catching",
+          "Classic mode with a personal best",
+          "A one-minute Daily Challenge"
+        ]
+      },
+      "screenshots": [
+        "https://amirmrezaee.github.io/median-games-website/assets/ye-ghol-do-ghol/menu.webp",
+        "https://amirmrezaee.github.io/median-games-website/assets/ye-ghol-do-ghol/daily-challenge.webp"
+      ],
+      "links": [],
+      "enabled": true,
+      "releaseStatus": "coming-soon",
+      "bundleIds": [
+        "com.mediangames.yegoldogol"
+      ],
+      "releasedAt": "",
+      "updatedAt": "2026-12-04T18:18:00Z",
+      "storeUrl": "",
+      "showOnWebsite": true,
+      "showInApps": false,
+      "showOnLinks": false,
+      "promotion": {
+        "enabled": false,
+        "priority": 0,
+        "startsAt": "",
+        "endsAt": "",
+        "website": false,
+        "apps": false,
+        "links": false
+      },
+      "storeLinks": []
     }
   ]
 }

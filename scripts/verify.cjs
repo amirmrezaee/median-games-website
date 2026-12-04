@@ -19,7 +19,7 @@ const { createHash } = require('node:crypto');
   await page.waitForFunction(() => [...document.images].every(image => image.complete && image.naturalWidth > 0));
   await page.evaluate(() => window.scrollTo(0, 0));
   assert.equal(await page.locator('html').getAttribute('dir'), 'rtl');
-  assert.equal(await page.locator('.game-card').count(), 3);
+  assert.equal(await page.locator('.game-card').count(), 4);
   assert.equal(await page.locator('#studio-logo').evaluate(image => image.complete && image.naturalWidth > 0), true);
   assert.equal(await page.locator('#studio-social-links').isVisible(), true);
   assert.equal(await page.locator('#studio-social-links a').getAttribute('href'), 'https://www.instagram.com/mediangame/');
@@ -49,6 +49,17 @@ const { createHash } = require('node:crypto');
       if (width === 390) { await page.evaluate(() => window.scrollTo(0, 0)); await page.screenshot({ path: path.join(evidence, `mobile-${lang}.png`), fullPage: true }); }
     }
   }
+  await page.goto(baseUrl + '?lang=fa&game=ye-ghol-do-ghol');
+  await page.waitForFunction(() => document.querySelector('dialog').open);
+  assert.equal(await page.locator('#dialog-title').textContent(), 'یه‌قل‌دوقل');
+  assert.equal(await page.locator('#dialog-links a').count(), 0);
+  assert.equal(await page.locator('#dialog-gallery img').count(), 2);
+  await page.locator('#dialog-gallery img').last().scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => [...document.querySelectorAll('#dialog-gallery img')].every(image => image.complete && image.naturalWidth > 0));
+  await page.goto(baseUrl + '?lang=en&game=ye-ghol-do-ghol');
+  await page.waitForFunction(() => document.querySelector('dialog').open);
+  assert.equal(await page.locator('#dialog-title').textContent(), 'Ye Ghol Do Ghol');
+  assert.equal(await page.locator('.dialog-note').textContent(), 'Download links will be added after release.');
   assert.deepEqual(errors, []);
   const source = Object.fromEntries(['index.html', 'styles.css', 'app.js', 'games.js', 'assets/hero.webp', 'assets/puzzle.webp', 'assets/racing.webp'].map(name => [name, createHash('sha256').update(fs.readFileSync(path.join(root, name))).digest('hex')]));
   const result = { testedAt: new Date().toISOString(), siteUrl: baseUrl, source, checks: ['Local assets loaded', 'No browser errors', 'Persian RTL', 'English LTR', 'Language persists after reload', 'Game dialog opens and closes with Escape', 'No horizontal overflow at five widths in both languages'], layouts };
