@@ -36,6 +36,17 @@ function fillDialog(game) {
   const features = document.querySelector('#dialog-features'); features.replaceChildren();
   for (const feature of localized(game.features) || []) features.append(makeElement('li', '', feature));
   features.hidden = !features.children.length;
+  const promo = document.querySelector('#dialog-promo');
+  promo.hidden = !game.promoImage;
+  if (game.promoImage) {
+    promo.src = catalogAsset(game.promoImage);
+    promo.alt = language === 'fa'
+      ? 'پوستر تبلیغاتی یه‌قل‌دوقل: فکر می‌کنی ۵ تاشو می‌گیری؟ چالش روزانهٔ ۶۰ ثانیه‌ای'
+      : 'Ye Ghol Do Ghol poster: Can you catch all five? A 60-second daily challenge';
+  } else {
+    promo.removeAttribute('src');
+    promo.alt = '';
+  }
   const gallery = document.querySelector('#dialog-gallery'); gallery.replaceChildren();
   for (const [index, source] of (game.screenshots || []).entries()) { const image = makeElement('img'); image.src = catalogAsset(source); image.alt = `${localized(game.title)} — ${language === 'fa' ? 'تصویر بازی' : 'Game screenshot'} ${index + 1}`; image.width = 530; image.height = 949; image.loading = 'lazy'; gallery.append(image); }
   gallery.hidden = !gallery.children.length;

@@ -16,6 +16,7 @@ export function validateCatalog(catalog) {
     for (const id of game.bundleIds) { if (!id || bundles.has(id)) throw Error(`Duplicate/missing bundle id: ${id}`); bundles.add(id); }
     if (!isHttps(game.image) || (game.storeUrl && !isHttps(game.storeUrl))) throw Error(`Invalid game URL: ${game.id}`);
     for (const link of game.links) if (!isHttps(link.url)) throw Error(`Invalid store link: ${game.id}`);
+    if (game.promoImage && !isHttps(game.promoImage)) throw Error(`Invalid promo image: ${game.id}`);
     for (const url of game.screenshots || []) if (!isHttps(url)) throw Error(`Invalid screenshot: ${game.id}`);
     if (game.storeLinks != null) {
       const stores = new Set();
