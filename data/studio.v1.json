@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-04T18:18:00Z",
+  "updatedAt": "2026-12-15T18:00:09Z",
   "company": {
     "id": "median-games",
     "name": {
@@ -77,6 +77,13 @@
             "en": "Get it on Bazaar"
           },
           "url": "https://cafebazaar.ir/app/com.mediangames.fenjoon"
+        },
+        {
+          "label": {
+            "fa": "دریافت از مایکت",
+            "en": "Get it on Myket"
+          },
+          "url": "https://myket.ir/app/com.mediangames.fenjoon"
         }
       ],
       "enabled": true,
@@ -103,6 +110,10 @@
         {
           "store": "bazaar",
           "url": "https://cafebazaar.ir/app/com.mediangames.fenjoon"
+        },
+        {
+          "store": "myket",
+          "url": "https://myket.ir/app/com.mediangames.fenjoon"
         }
       ]
     },
@@ -281,8 +292,8 @@
         "en": "A Persian five-stones game, reimagined for phones. Toss the pebbles and catch them before they fall. Start with short practice rounds, beat your personal best in Classic, or see how much you can score in the one-minute Daily Challenge."
       },
       "status": {
-        "fa": "به‌زودی · اندروید",
-        "en": "Coming soon · Android"
+        "fa": "منتشر شده",
+        "en": "Released"
       },
       "features": {
         "fa": [
@@ -300,18 +311,26 @@
         "https://amirmrezaee.github.io/median-games-website/assets/ye-ghol-do-ghol/menu.webp",
         "https://amirmrezaee.github.io/median-games-website/assets/ye-ghol-do-ghol/daily-challenge.webp"
       ],
-      "links": [],
+      "links": [
+        {
+          "label": {
+            "fa": "دریافت از بازار",
+            "en": "Get it on Bazaar"
+          },
+          "url": "https://cafebazaar.ir/app/com.mediangames.yegoldogol"
+        }
+      ],
       "enabled": true,
-      "releaseStatus": "coming-soon",
+      "releaseStatus": "released",
       "bundleIds": [
         "com.mediangames.yegoldogol"
       ],
       "releasedAt": "",
       "updatedAt": "2026-12-04T18:18:00Z",
-      "storeUrl": "",
+      "storeUrl": "https://cafebazaar.ir/app/com.mediangames.yegoldogol",
       "showOnWebsite": true,
-      "showInApps": false,
-      "showOnLinks": false,
+      "showInApps": true,
+      "showOnLinks": true,
       "promotion": {
         "enabled": false,
         "priority": 0,
@@ -321,7 +340,70 @@
         "apps": false,
         "links": false
       },
-      "storeLinks": []
+      "storeLinks": [
+        {
+          "store": "bazaar",
+          "url": "https://cafebazaar.ir/app/com.mediangames.yegoldogol"
+        }
+      ]
+    },
+    {
+      "id": "king-of-blades",
+      "image": "https://amirmrezaee.github.io/median-games-website/assets/king-of-blades/icon.png",
+      "imageFit": "contain",
+      "title": {
+        "fa": "سلطان شمشیرزنی",
+        "en": "King of Blades"
+      },
+      "summary": {
+        "fa": "مهره‌ها را جور کن و نبرد را ببر.",
+        "en": "Match tiles to win battles."
+      },
+      "description": {
+        "fa": "مهره‌های هم‌رنگ را کنار هم بچین، هدف مرحله را کامل کن و از مهارت قهرمان‌ها در زمان درست استفاده کن. در ۳۰ مرحله پیش برو و ترکیب دلخواهت را بساز.",
+        "en": "Match tiles, complete each objective, and time your heroes’ abilities across 30 stages."
+      },
+      "status": {
+        "fa": "منتشر شده",
+        "en": "Released"
+      },
+      "features": [],
+      "screenshots": [],
+      "links": [
+        {
+          "label": {
+            "fa": "دریافت از مایکت",
+            "en": "Get it on Myket"
+          },
+          "url": "https://myket.ir/app/com.MedianGames.TheKingofBlades"
+        }
+      ],
+      "enabled": true,
+      "releaseStatus": "released",
+      "bundleIds": [
+        "com.MedianGames.TheKingofBlades"
+      ],
+      "releasedAt": "",
+      "updatedAt": "2026-12-15T10:30:30Z",
+      "storeUrl": "",
+      "showOnWebsite": true,
+      "showInApps": true,
+      "showOnLinks": true,
+      "promotion": {
+        "enabled": false,
+        "priority": 0,
+        "startsAt": "",
+        "endsAt": "",
+        "website": false,
+        "apps": false,
+        "links": false
+      },
+      "storeLinks": [
+        {
+          "store": "myket",
+          "url": "https://myket.ir/app/com.MedianGames.TheKingofBlades"
+        }
+      ]
     }
   ]
 }

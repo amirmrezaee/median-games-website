@@ -1,0 +1,7 @@
+# Store catalogue refresh | staging only
+
+Verified public listings: Fenjoon Myket 0.1.1, King of Blades Myket 1.0.0 (application ID com.MedianGames.TheKingofBlades), and Ye Ghol Do Ghol on Bazaar (com.mediangames.yegoldogol). The King of Blades artwork is the published Myket icon, resized without art changes. Dates not verifiable are left empty. The unidentified title `قلعه‌گرف` is not added. This patch retains schema1 and does not activate any campaign.
+
+There are two distinct public JSON endpoints. The default Studio Catalog adapter reads GitHub Pages; the inspected Fenjoon consumer explicitly reads `https://mediangames.ir/data/studio.v1.json`. They are not currently identical, and GitHub Pages deploy is not proof of deployment at mediangames.ir. This branch does not trigger the Pages main workflow. On actual deployment, first make the new official icon available at the specified HTTPS URL, then compare revision and existing independently managed fields at both endpoints; do not overwrite a newer document. After deployment verify raw JSON, same-store lists, current-game exclusion, and a fresh open of the catalogue from the installed game on each store build. Do not infer APK consumption from source alone.
+
+Content updates can refresh existing supported surfaces only. Featured placement at a normal Fenjoon success/progress moment needs a controlled client update and must remain opt-in and out of the player's way. No live force update, ad or rollout is implied.

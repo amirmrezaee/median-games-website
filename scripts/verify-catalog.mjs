@@ -6,18 +6,18 @@ const catalog = await loadCatalog();
 const context = { window: {} };
 vm.runInNewContext(await readFile(new URL('../games.js', import.meta.url), 'utf8'), context);
 assert.equal(JSON.stringify(context.window.MEDIAN_STUDIO), JSON.stringify(catalog));
-assert.deepEqual(selectGames(catalog,'apps','com.mediangames.fenjoon').map(g=>g.id),['free-kick-king','looti-war']);
-assert.deepEqual(selectGames(catalog,'apps','com.MedianGames.LootiWar').map(g=>g.id),['fenjoon','free-kick-king']);
-assert.deepEqual(selectGames(catalog,'apps','unknown').map(g=>g.id),['fenjoon','free-kick-king','looti-war']);
-assert.equal(selectGames(catalog,'website').length,4);
+assert.deepEqual(selectGames(catalog,'apps','com.mediangames.fenjoon').map(g=>g.id),['free-kick-king','looti-war','ye-ghol-do-ghol']);
+assert.deepEqual(selectGames(catalog,'apps','com.MedianGames.LootiWar').map(g=>g.id),['fenjoon','free-kick-king','ye-ghol-do-ghol']);
+assert.deepEqual(selectGames(catalog,'apps','unknown').map(g=>g.id),['fenjoon','free-kick-king','looti-war','ye-ghol-do-ghol']);
+assert.equal(selectGames(catalog,'website').length,5);
 const fiveStones = selectGames(catalog,'website').find(g => g.id === 'ye-ghol-do-ghol');
-assert.equal(fiveStones.releaseStatus, 'coming-soon');
+assert.equal(fiveStones.releaseStatus, 'released');
 assert.deepEqual(fiveStones.bundleIds, ['com.mediangames.yegoldogol']);
-assert.deepEqual(fiveStones.links, []);
-assert.equal(fiveStones.showInApps, false);
-assert.equal(fiveStones.showOnLinks, false);
-assert.equal(catalog.games.filter(g=>g.enabled&&g.releaseStatus==='released').length,3);
-assert.deepEqual(selectGames(catalog,'apps','com.Mediangames.king').map(g=>g.id),['fenjoon','looti-war']);
+assert.equal(fiveStones.links[0].url,'https://cafebazaar.ir/app/com.mediangames.yegoldogol');
+assert.equal(fiveStones.showInApps, true);
+assert.equal(fiveStones.showOnLinks, true);
+assert.equal(catalog.games.filter(g=>g.enabled&&g.releaseStatus==='released').length,5);
+assert.deepEqual(selectGames(catalog,'apps','com.Mediangames.king').map(g=>g.id),['fenjoon','looti-war','ye-ghol-do-ghol']);
 assert.equal(catalog.company.socialLinks.find(l=>l.id==='instagram').url,'https://www.instagram.com/mediangame/');
 assert.ok(catalog.company.logoUrl.endsWith('median-games-folded-worlds-v1.png'));
 assert.ok(catalog.games.find(g=>g.id==='looti-war').links.some(l=>l.url==='https://myket.ir/app/com.MedianGames.LootiWar'));
@@ -39,7 +39,12 @@ assert.equal((await readFile(new URL('../dist/data/studio.v1.json',import.meta.u
 console.log('Catalogue checks passed: generated data, publication, current/unknown game, concept filtering, promotion expiry/order, duplicates, HTTPS.');
 
 // Store scope: no link means no recommendation; never fall back to the other marketplace.
-assert.deepEqual(selectGames(catalog,'apps','com.mediangames.fenjoon',new Date(),'myket').map(g=>g.id),['looti-war']);
-assert.deepEqual(selectGames(catalog,'apps','com.MedianGames.LootiWar',new Date(),'myket').map(g=>g.id),[]);
+assert.deepEqual(selectGames(catalog,'apps','com.mediangames.fenjoon',new Date(),'myket').map(g=>g.id),['king-of-blades','looti-war']);
+assert.deepEqual(selectGames(catalog,'apps','com.MedianGames.LootiWar',new Date(),'myket').map(g=>g.id),['fenjoon','king-of-blades']);
 const badStore=structuredClone(catalog); badStore.games[0].storeLinks=[{store:'myket',url:badStore.games[0].storeUrl}];
 assert.throws(()=>validateCatalog(badStore),/store link/);
+
+assert.ok(catalog.games.every(g=>!g.promotion.enabled));
+assert.ok(!selectGames(catalog,'apps','unknown',new Date(),'bazaar').some(g=>g.id==='king-of-blades'));
+assert.ok(!selectGames(catalog,'apps','unknown',new Date(),'myket').some(g=>g.id==='ye-ghol-do-ghol'));
+assert.ok(selectGames(catalog,'website').some(g=>g.id==='king-of-blades'));
